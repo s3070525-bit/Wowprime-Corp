@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>寶可夢聯名活動 ✕ 三品牌口碑聲量提案</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --paper: #FAF7F2;
+    --ink: #1A1410;
+    --ink-soft: #4A3F35;
+    --ink-muted: #8C7B6E;
+    --red: #C13B2A;
+    --gold: #B8860B;
+    --teal: #1D6B5E;
+    --blue: #1A4B8C;
+    --blue-pale: #E3EBF6;
+    --orange: #C45E12;
+    --orange-pale: #FAE9D8;
+    --purple: #5B2D8E;
+    --purple-pale: #EDE4F5;
+    --border: #D9CFC4;
+    --poke-yellow: #F5C800;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Noto Sans TC', sans-serif;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    overflow: hidden;
+  }
+  .cover-left {
+    background: var(--ink);
+    padding: 80px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .cover-right {
+    background: var(--poke-yellow);
+    padding: 72px 52px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover-right::before {
+    content: '⬤';
+    font-size: 560px;
+    color: rgba(0,0,0,0.06);
+    position: absolute;
+    bottom: -200px;
+    right: -120px;
+    line-height: 1;
+  }
+  .cover-right::after {
+    content: '⬤';
+    font-size: 220px;
+    color: rgba(0,0,0,0.05);
+    position: absolute;
+    top: 40px;
+    left: -60px;
+    line-height: 1;
+  }
+  .cover-mono { font-family: 'DM Mono', monospace; font-size: 11px; color: rgba(255,255,255,0.3); letter-spacing: 0.18em; text-transform: uppercase; }
+  .cover-title { font-family: 'Noto Serif TC', serif; font-size: 48px; font-weight: 700; color: #fff; line-height: 1.2; letter-spacing: 0.02em; margin: 36px 0 20px; }
+  .cover-sub { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.9; }
+  .cover-date { font-family: 'DM Mono', monospace; font-size: 12px; color: rgba(255,255,255,0.8); letter-spacing: 0.1em; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 20px; }
+  .cover-r-top { position: relative; z-index: 2; }
+  .cover-r-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(0,0,0,0.4); margin-bottom: 10px; }
+  .cover-r-title { font-family: 'Noto Serif TC', serif; font-size: 32px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+  .brand-pills { display: flex; flex-direction: column; gap: 10px; position: relative; z-index: 2; }
+  .brand-pill { background: rgba(0,0,0,0.08); border-radius: 4px; padding: 14px 18px; display: flex; align-items: center; gap: 12px; }
+  .pill-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .pill-dot.d1 { background: var(--blue); }
+  .pill-dot.d2 { background: var(--red); }
+  .pill-dot.d3 { background: var(--orange); }
+  .pill-name { font-size: 14px; font-weight: 500; color: var(--ink); }
+  .pill-platform { font-family: 'DM Mono', monospace; font-size: 10px; color: rgba(0,0,0,0.45); margin-left: auto; letter-spacing: 0.05em; }
+
+  /* ── COMMON ── */
+  .section { max-width: 960px; margin: 0 auto; padding: 72px 48px; }
+  .label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 10px; }
+  .h2 { font-family: 'Noto Serif TC', serif; font-size: 28px; font-weight: 700; color: var(--ink); line-height: 1.4; margin-bottom: 6px; }
+  .lead { font-size: 14px; color: var(--ink-soft); line-height: 1.9; max-width: 620px; margin-bottom: 44px; }
+
+  /* ── BRAND SECTIONS ── */
+  .brand-block { border-top: 1px solid var(--border); }
+
+  .brand-header {
+    max-width: 960px; margin: 0 auto; padding: 56px 48px 36px;
+    display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: start;
+  }
+  .brand-num {
+    font-family: 'DM Mono', monospace; font-size: 72px; font-weight: 500; line-height: 0.85; flex-shrink: 0;
+  }
+  .b1 .brand-num { color: var(--blue); }
+  .b2 .brand-num { color: var(--red); }
+  .b3 .brand-num { color: var(--orange); }
+
+  .brand-meta {}
+  .brand-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 6px; }
+  .brand-name { font-family: 'Noto Serif TC', serif; font-size: 26px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+  .brand-platform-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .platform-tag {
+    font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.06em;
+    padding: 3px 10px; border-radius: 20px; border: 1px solid var(--border); color: var(--ink-soft);
+  }
+  .brand-desc { font-size: 13.5px; color: var(--ink-soft); line-height: 1.85; max-width: 560px; }
+
+  /* ── CONTENT GRID ── */
+  .content-grid { max-width: 960px; margin: 0 auto; padding: 0 48px 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .c-card { background: var(--paper); border: 1px solid var(--border); padding: 24px; border-radius: 2px; }
+  .c-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+
+  .c-type-row { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+  .c-type-badge {
+    font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.08em;
+    padding: 3px 9px; border-radius: 2px; font-weight: 500;
+  }
+  .badge-ask    { background: var(--blue-pale); color: var(--blue); }
+  .badge-issue  { background: #E8F5E0; color: #2D6A1A; }
+  .badge-store  { background: var(--orange-pale); color: var(--orange); }
+  .badge-short  { background: var(--purple-pale); color: var(--purple); }
+
+  .c-sub { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--ink-muted); letter-spacing: 0.06em; }
+
+  .c-title { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 10px; line-height: 1.5; }
+  .c-body { font-size: 12.5px; color: var(--ink-soft); line-height: 1.85; margin-bottom: 12px; }
+  .c-angle { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--ink-muted); padding-top: 12px; border-top: 1px solid var(--border); }
+
+  /* half-split for 十二鍋 */
+  .c-card-half { background: var(--paper); border: 1px solid var(--border); padding: 20px 24px; border-radius: 2px; }
+  .c-card-half:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+  .split-title { font-size: 12px; font-weight: 500; color: var(--ink-muted); margin-bottom: 6px; font-family: 'DM Mono', monospace; letter-spacing: 0.06em; }
+  .split-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+
+  /* ── SPECIAL SECTION ── */
+  .special-band { background: var(--ink); }
+  .special-inner { max-width: 960px; margin: 0 auto; padding: 72px 48px; }
+  .special-band .label { color: rgba(255,255,255,0.3); }
+  .special-band .h2 { color: #fff; }
+  .special-band .lead { color: rgba(255,255,255,0.45); }
+
+  .special-card { background: rgba(245,200,0,0.08); border: 1px solid rgba(245,200,0,0.2); padding: 36px; border-radius: 2px; margin-top: 40px; }
+  .special-headline { font-family: 'Noto Serif TC', serif; font-size: 22px; font-weight: 700; color: var(--poke-yellow); margin-bottom: 16px; line-height: 1.4; }
+  .special-desc { font-size: 13.5px; color: rgba(255,255,255,0.55); line-height: 1.9; margin-bottom: 28px; }
+  .special-quote { border-left: 3px solid var(--poke-yellow); padding-left: 20px; font-size: 14px; color: rgba(255,255,255,0.75); line-height: 1.9; font-style: italic; margin-bottom: 28px; }
+
+  .special-struct { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-bottom: 28px; }
+  .ss-item { background: rgba(255,255,255,0.04); padding: 18px 16px; }
+  .ss-num { font-family: 'DM Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.25); letter-spacing: 0.15em; margin-bottom: 8px; }
+  .ss-text { font-size: 12.5px; color: rgba(255,255,255,0.6); line-height: 1.7; }
+
+  .platform-note { display: flex; gap: 10px; flex-wrap: wrap; }
+  .pn-item { font-family: 'DM Mono', monospace; font-size: 10px; padding: 4px 12px; border: 1px solid rgba(245,200,0,0.3); color: rgba(245,200,0,0.7); border-radius: 2px; }
+
+  /* ── FOOTER ── */
+  .footer { background: var(--ink); border-top: 1px solid rgba(255,255,255,0.06); padding: 44px 48px; display: flex; justify-content: space-between; align-items: flex-end; }
+  .footer-brand { font-family: 'Noto Serif TC', serif; font-size: 20px; font-weight: 700; color: #fff; }
+  .footer-brand span { font-size: 11px; font-family: 'DM Mono', monospace; font-weight: 400; color: rgba(255,255,255,0.25); display: block; margin-top: 4px; letter-spacing: 0.1em; }
+  .footer-note { font-family: 'DM Mono', monospace; font-size: 11px; color: rgba(255,255,255,0.2); letter-spacing: 0.1em; text-align: right; }
+
+  @keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+  .cover-left > * { animation: fadeUp 0.6s ease both; }
+  .cover-left > *:nth-child(1) { animation-delay: 0.1s; }
+  .cover-left > *:nth-child(2) { animation-delay: 0.25s; }
+  .cover-left > *:nth-child(3) { animation-delay: 0.4s; }
+  .cover-right > * { animation: fadeUp 0.6s ease both; }
+  .cover-right > *:nth-child(1) { animation-delay: 0.5s; }
+  .cover-right > *:nth-child(2) { animation-delay: 0.65s; }
+</style>
+</head>
+<body>
+
+<!-- ══ COVER ══ -->
+<div class="cover">
+  <div class="cover-left">
+    <div>
+      <div class="cover-mono">Proposal · 2025</div>
+      <div class="cover-title">寶可夢聯名<br>三品牌口碑<br>聲量提案</div>
+      <p class="cover-sub">以寶可夢 IP 活動為核心，依各品牌平台屬性與受眾差異，分別規劃四大類型文切角，建立差異化口碑聲量。</p>
+    </div>
+    <div class="cover-date">AUG 2025 · 寶可夢聯名活動口碑操作</div>
+  </div>
+  <div class="cover-right">
+    <div class="cover-r-top">
+      <div class="cover-r-label">三品牌 × 四文類型</div>
+      <div class="cover-r-title">詢問文・議題文<br>探店開箱文・短開箱文</div>
+    </div>
+    <div class="brand-pills">
+      <div class="brand-pill">
+        <div class="pill-dot d1"></div>
+        <div class="pill-name">十二鍋</div>
+        <div class="pill-platform">論壇 + 脆</div>
+      </div>
+      <div class="brand-pill">
+        <div class="pill-dot d2"></div>
+        <div class="pill-name">品田牧場</div>
+        <div class="pill-platform">Threads 為主</div>
+      </div>
+      <div class="brand-pill">
+        <div class="pill-dot d3"></div>
+        <div class="pill-name">12 迷你快煮鍋</div>
+        <div class="pill-platform">Threads 為主</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ OVERVIEW ══ -->
+<div class="section">
+  <div class="label">Overview</div>
+  <div class="h2">提案概述</div>
+  <p class="lead">三個品牌以寶可夢 IP 為共同活動出發點，但受眾屬性與平台生態各異，因此文切角需針對各品牌差異化設計。十二鍋以論壇長文與脆的即時感各半佈局；品田牧場與 12 迷你快煮鍋則以 Threads 為主要陣地，前者加入提前曝光的詢問文策略。</p>
+</div>
+
+<!-- ══════════════════════════════ -->
+<!-- BRAND 01：十二鍋               -->
+<!-- ══════════════════════════════ -->
+<div class="brand-block b1">
+  <div class="brand-header b1">
+    <div class="brand-num">01</div>
+    <div class="brand-meta">
+      <div class="brand-label">Brand 01</div>
+      <div class="brand-name">十二鍋</div>
+      <div class="brand-platform-row">
+        <span class="platform-tag">論壇（各切角各半）</span>
+        <span class="platform-tag">脆（各切角各半）</span>
+      </div>
+      <p class="brand-desc">論壇受眾偏好資訊量高、有評分依據的長文；脆走即時感、視覺打卡流。同一切角需針對兩個平台分別製作，節奏與語氣差異明顯。</p>
+    </div>
+  </div>
+
+  <div class="content-grid">
+
+    <!-- 詢問文 -->
+    <div class="c-card">
+      <div class="c-type-row">
+        <span class="c-type-badge badge-ask">詢問文</span>
+      </div>
+      <div class="split-title">FORUM｜論壇版本</div>
+      <div class="c-title">「最近十二鍋推寶可夢聯名，有人去蒐集過嗎？哪隻最難拿？」</div>
+      <p class="c-body">引導玩家在留言區討論各店稀有度與拿法，帶動話題討論串形成攻略感。</p>
+      <div class="split-title">脆｜脆版本</div>
+      <div class="c-title">「十二鍋寶可夢活動的贈品是怎麼拿的？去吃才有還是要另外集點？」</div>
+      <p class="c-body">製造疑問感，讓已參與的人自然回文解釋，引發資訊擴散。</p>
+      <div class="c-angle">切角：蒐集難度討論 × 活動資訊引導</div>
+    </div>
+
+    <!-- 議題文 -->
+    <div class="c-card">
+      <div class="c-type-row">
+        <span class="c-type-badge badge-issue">議題文</span>
+      </div>
+      <div class="split-title">FORUM｜論壇版本</div>
+      <div class="c-title">「餐廳聯名 IP 活動到底值不值得去？用十二鍋寶可夢活動來評分」</div>
+      <p class="c-body">做比較型討論文，帶到活動內容細節與評分，論壇讀者高度接受此類有觀點的長文。</p>
+      <div class="split-title">脆｜脆版本</div>
+      <div class="c-title">「寶可夢跟火鍋的組合是天才還是違和？」</div>
+      <p class="c-body">製造輕鬆反差感，引發對聯名邏輯的討論，語氣輕盈適合脆的快速滾動情境。</p>
+      <div class="c-angle">切角：聯名邏輯討論 × 品牌活動曝光</div>
+    </div>
+
+    <!-- 現場探店開箱文 -->
+    <div class="c-card">
+      <div class="c-type-row">
+        <span class="c-type-badge badge-store">現場探店開箱文</span>
+      </div>
+      <div class="split-title">FORUM｜論壇版本</div>
+      <div class="c-title">入店→活動說明→拿到周邊的完整流程圖文記錄</div>
+      <p class="c-body">附上「值不值得專程去」的主觀評分，論壇讀者偏好有資訊量的長文，攻略感強。</p>
+      <div class="split-title">脆｜脆版本</div>
+      <div class="c-title">「我為了寶可夢去吃了十二鍋」</div>
+      <p class="c-body">9 張照片流程感敘述，重點放在活動周邊的視覺呈現，走打卡蒐集感。</p>
+      <div class="c-angle">切角：全程體驗實測 × 視覺誘惑</div>
+    </div>
+
+    <!-- 短開箱文 -->
+    <div class="c-card">
+      <div class="c-type-row">
+        <span class="c-type-badge badge-short">短開箱文</span>
+      </div>
+      <div class="split-title">FORUM｜論壇版本</div>
+      <div class="c-title">「入手紀錄｜十二鍋寶可夢活動 快速心得」</div>
+      <p class="c-body">條列式短評，點出活動亮點與需注意事項，給趕時間的讀者快速判斷參考。</p>
+      <div class="split-title">脆｜脆版本</div>
+      <div class="c-title">「今天的收穫 🎁」</div>
+      <p class="c-body">單圖 + 短文，曬出周邊戰利品，走打卡蒐集感，極簡發文觸及廣。</p>
+      <div class="c-angle">切角：戰利品曬圖 × 蒐集成果感</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════ -->
+<!-- BRAND 02：品田牧場              -->
+<!-- ══════════════════════════════ -->
+<div class="brand-block b2">
+  <div class="brand-header b2">
+    <div class="brand-num">02</div>
+    <div class="brand-meta">
+      <div class="brand-label">Brand 02</div>
+      <div class="brand-name">品田牧場</div>
+      <div class="brand-platform-row">
+        <span class="platform-tag">Threads 為主</span>
+        <span class="platform-tag">詢問文需含提前曝光</span>
+      </div>
+      <p class="brand-desc">Threads 受眾偏好有觀點的短論述與生活感情境，品田的日式定食定位與寶可夢日本 IP 屬性天然契合。詢問文需在正式上市前一週佈局，製造懸念與期待感。</p>
+    </div>
+  </div>
+
+  <div class="content-grid">
+
+    <!-- 詢問文（含提前曝光） -->
+    <div class="c-card" style="border-top: 3px solid var(--red);">
+      <div class="c-type-row">
+        <span class="c-type-badge badge-ask">詢問文</span>
+        <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--red);letter-spacing:0.06em;">提前曝光版</span>
+      </div>
+      <div class="c-title">【上市前一週】「聽說品田牧場要跟寶可夢聯名了？有人看到消息嗎 👀」</div>
+      <p class="c-body">感覺豬排 × 寶可夢是什麼神奇組合——製造懸念，讓已知道的人主動爆料，形成資訊擴散鏈。</p>
+      <div class="c-title" style="margin-top:14px;">【更隱晦版】「朋友說品田牧場最近去吃會有驚喜，但沒說是什麼……是我孤陋寡聞還是真的有新活動？」</div>
+      <p class="c-body">更低調的探風式提前曝光，引發好奇留言，不直接點名寶可夢，製造懸疑感。</p>
+      <div class="c-angle">切角：上市前預熱 × 懸念製造 × 自發爆料引導</div>
+    </div>
+
+    <!-- 議題文 -->
+    <div class="c-card">
+      <div class="c-type-row">
+        <span class="c-type-badge badge-issue">議題文</span>
+      </div>
+      <div class="c-title">「定食 × 寶可夢，其實比你想的更搭——日式飲食文化跟日本 IP 之間的內在邏輯」</div>
+      <p class="c-body">Threads 適合有觀點的短論述，帶到品田的日式定食定位與寶可夢的文化共鳴，讓聯名看起來有意義而非隨機。</p>
+      <div class="c-title" style="margin-top:14px;">「為什麼聯名活動要在餐廳做才有效？」</div>
+      <p class="c-body">從消費者角度分析餐飲 IP 聯名的心理邏輯，品田活動自然帶入，建立品牌說話的位置。</p>
+      <div class="c-angle">切角：文化邏輯論述 × 品牌定位強化</div>
+    </div>
+
+    <!-- 現場探店開箱文 -->
+    <div class="c-card">
+      <div class="c-type-row">
+        <span class="c-type-badge badge-store">現場探店開箱文</span>
+      </div>
+      <div class="c-title">「去品田牧場拿寶可夢全紀錄 🔴⚪」</div>
+      <p class="c-body">以蒐集者視角記錄，從入座→點餐→拿到活動周邊的完整流程，重點強調是哪隻寶可夢、拿到的條件，適合想參與但不確定規則的受眾。</p>
+      <div class="c-title" style="margin-top:14px;">「今天的約會多了一個寶可夢 😂」</div>
+      <p class="c-body">帶閨蜜 / 帶另一半同框版本，生活感情境切入，Threads 受眾高度代入，擴大非玩家族群觸及。</p>
+      <div class="c-angle">切角：蒐集攻略 × 生活感情境</div>
+    </div>
+
+    <!-- 短開箱文 -->
+    <div class="c-card">
+      <div class="c-type-row">
+        <span class="c-type-badge badge-short">短開箱文</span>
+      </div>
+      <div class="c-title">「品田牧場今天的收穫 ✨」</div>
+      <p class="c-body">搭配周邊近拍，短文三行內收，走 Threads 日常流水帳風格。重點在周邊視覺本身——讓圖說話，文字只是情境背景。</p>
+      <div class="c-angle">切角：生活日記感 × 戰利品視覺</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════ -->
+<!-- BRAND 03：12 迷你快煮鍋         -->
+<!-- ══════════════════════════════ -->
+<div class="brand-block b3">
+  <div class="brand-header b3">
+    <div class="brand-num">03</div>
+    <div class="brand-meta">
+      <div class="brand-label">Brand 03</div>
+      <div class="brand-name">12 迷你快煮鍋</div>
+      <div class="brand-platform-row">
+        <span class="platform-tag">Threads 為主</span>
+      </div>
+      <p class="brand-desc">一人用餐的品牌定位與寶可夢蒐集行為有強烈的族群重疊——獨食族本身就有高比例的二次元愛好者。切角核心應強化「一個人去蒐集」的療癒感與自我獎勵情境。</p>
+    </div>
+  </div>
+
+  <div class="content-grid">
+
+    <!-- 詢問文 -->
+    <div class="c-card">
+      <div class="c-type-row">
+        <span class="c-type-badge badge-ask">詢問文</span>
+      </div>
+      <div class="c-title">「12 迷你快煮鍋有在做寶可夢活動嗎？朋友說去吃會有東西拿但我找不到官方資訊 🤔」</div>
+      <p class="c-body">製造資訊不對稱感，引發已知情者留言補充，讓真實顧客主動成為品牌的說明員。</p>
+      <div class="c-title" style="margin-top:14px;">「一個人去 12 迷你快煮鍋參加寶可夢活動，可以嗎？還是要揪人一起？」</div>
+      <p class="c-body">用個人場景的疑問引出活動說明，同時觸及品牌核心受眾——獨食族群的心理確認需求。</p>
+      <div class="c-angle">切角：獨食族疑問 × 活動資訊引導</div>
+    </div>
+
+    <!-- 議題文 -->
+    <div class="c-card">
+      <div class="c-type-row">
+        <span class="c-type-badge badge-issue">議題文</span>
+      </div>
+      <div class="c-title">「一個人的小火鍋 × 寶可夢，是 2025 年最孤獨又最快樂的組合」</div>
+      <p class="c-body">Threads 受眾很吃這種自嘲式療癒語氣，引發獨食族群的強烈共鳴與轉發，也讓品牌個性更鮮明。</p>
+      <div class="c-title" style="margin-top:14px;">「為什麼寶可夢聯名特別適合這種一人餐廳？」</div>
+      <p class="c-body">分析獨食文化與 IP 蒐集行為的重疊族群邏輯，帶出品牌定位的合理性，建立有觀點的品牌聲音。</p>
+      <div class="c-angle">切角：獨食文化共鳴 × 品牌定位論述</div>
+    </div>
+
+    <!-- 現場探店開箱文 -->
+    <div class="c-card">
+      <div class="c-type-row">
+        <span class="c-type-badge badge-store">現場探店開箱文</span>
+      </div>
+      <div class="c-title">「一個人去 12 迷你快煮鍋蒐集寶可夢的下午」</div>
+      <p class="c-body">獨食氛圍感記錄，重點在個人空間感 + 活動周邊，走 Threads 日記體。強調一個人就能完成蒐集任務的自在感。</p>
+      <div class="c-title" style="margin-top:14px;">「座位超小但寶可夢超可愛，這個組合我給 9 分」</div>
+      <p class="c-body">輕評論感，帶出空間特色與活動亮點，簡短有力，適合 Threads 短內容消費習慣。</p>
+      <div class="c-angle">切角：獨食日記體 × 輕評論感</div>
+    </div>
+
+    <!-- 短開箱文 -->
+    <div class="c-card">
+      <div class="c-type-row">
+        <span class="c-type-badge badge-short">短開箱文</span>
+      </div>
+      <div class="c-title">「今天的一人快煮 + 今天的戰利品 🫧」</div>
+      <p class="c-body">兩張圖：一張餐點、一張周邊，文字極短，走 Threads 生活感流水帳。簡單卻能完整傳遞品牌 × 活動的核心訊息。</p>
+      <div class="c-angle">切角：一人生活感 × 雙圖敘事</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ SPECIAL ══ -->
+<div class="special-band">
+  <div class="special-inner">
+    <div class="label">Special Feature</div>
+    <div class="h2" style="color:#fff;">特別企劃</div>
+    <p class="lead">跨品牌蒐集者視角，觸及最核心的寶可夢玩家族群。</p>
+
+    <div class="special-card">
+      <div class="special-headline">「為了蒐集齊寶可夢，我一週吃了三家聯名餐廳」</div>
+      <p class="special-desc">切角核心不是美食評測，而是蒐集任務完成紀錄。作者以寶可夢玩家身份出發，餐廳只是蒐集路徑，用遊戲化語言描述整個過程，吸引最高黏著度的 IP 愛好者族群。</p>
+
+      <div class="special-quote">
+        「不是因為餓，是因為還差兩隻。這週為了把三家聯名的寶可夢蒐集齊，我吃了十二鍋、品田牧場、12 迷你快煮鍋——順便做了一份懶人攻略。」
+      </div>
+
+      <div class="special-struct">
+        <div class="ss-item">
+          <div class="ss-num">PART 01</div>
+          <div class="ss-text">三家活動規則比較（條件、難度、稀有度排名）</div>
+        </div>
+        <div class="ss-item">
+          <div class="ss-num">PART 02</div>
+          <div class="ss-text">各家拿到的周邊並排曬圖，完整蒐集成果展示</div>
+        </div>
+        <div class="ss-item">
+          <div class="ss-num">PART 03</div>
+          <div class="ss-text">哪家最難拿 / 哪家最划算 / 哪家最適合一個人去</div>
+        </div>
+        <div class="ss-item">
+          <div class="ss-num">PART 04</div>
+          <div class="ss-text">「現在就差你了 👇」引發還沒去的人留言詢問</div>
+        </div>
+      </div>
+
+      <div class="platform-note">
+        <span class="pn-item">論壇長文（攻略價值高）</span>
+        <span class="pn-item">Threads 短版摘要（蒐集成果曬圖）</span>
+        <span class="pn-item">兩版本互相導流</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<div class="footer">
+  <div class="footer-brand">
+    寶可夢聯名 × 三品牌口碑行銷
+    <span>PROPOSAL · AUG 2025</span>
+  </div>
+  <div class="footer-note">
+    CONFIDENTIAL<br>
+    FOR INTERNAL USE ONLY
+  </div>
+</div>
+
+</body>
+</html>
